@@ -121,7 +121,7 @@ extern Transport* g_transport;
 | RX（手机→设备） | `6E400002-...` | Write, WriteWithoutResponse |
 | TX（设备→手机） | `6E400003-...` | Notify |
 
-广播名：`KingVer-XXXX`（MAC 末两字节），手机端据此区分多台设备。
+广播名：`FZver-XXXX`（MAC 末两字节），手机端据此区分多台设备。
 
 ### 步骤 3：分包与重组（设备端，改动量小但必须做对）
 

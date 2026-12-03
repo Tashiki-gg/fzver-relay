@@ -5,7 +5,7 @@
 所以能提前发现"参数顺序错 / 容量算错 / 返回字节数不对"这类问题，
 不用等烧录后靠屏幕猜。
 
-    python core/target/release/kingver_core.dll   # 先 cargo rustc --crate-type cdylib --features capi,std --release
+    python core/target/release/fzver_core.dll   # 先 cargo rustc --crate-type cdylib --features capi,std --release
     python tools/test_capi.py
 """
 
@@ -14,7 +14,7 @@ import os
 import struct
 import sys
 
-DLL = os.path.join(os.path.dirname(__file__), "..", "core", "target", "release", "kingver_core.dll")
+DLL = os.path.join(os.path.dirname(__file__), "..", "core", "target", "release", "fzver_core.dll")
 
 lib = ctypes.CDLL(os.path.abspath(DLL))
 lib.kv_pkt_size.restype = ctypes.c_size_t

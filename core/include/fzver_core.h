@@ -1,6 +1,6 @@
 #pragma once
 /*
- * KingVer 协议内核 —— 固件侧 C 接口。
+ * FZver 协议内核 —— 固件侧 C 接口。
  *
  * 实现在 core/src/capi.rs（同一份 Rust 代码也编进 Android App 的 .so），
  * 帧格式、报文偏移、MTU 规则都只在那边定义一次。改协议请改 core/，

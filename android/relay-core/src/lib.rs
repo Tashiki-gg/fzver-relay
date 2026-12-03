@@ -1,6 +1,6 @@
 //! JNI 边界。薄薄一层：Java 传进来的 handle 换成 Engine，调用完原样返回。
 //!
-//! 协议本身在 `kingver-core`（固件也编同一份），这里只剩壳。
+//! 协议本身在 `fzver-core`（固件也编同一份），这里只剩壳。
 //!
 //! handle 不是裸指针，而是注册表里的 id——原因很实际：
 //! 服务停止时 Java 先停 BLE 再销毁引擎，但 BLE 回调可能有最后一两个还在路上。
@@ -59,7 +59,7 @@ fn bytes_of(env: &mut JNIEnv, arr: &JByteArray, len: jint) -> Vec<u8> {
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeCreate<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeCreate<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass<'local>,
     callback: JObject<'local>,
@@ -76,7 +76,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeCreate<'local>(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeDestroy<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeDestroy<'local>(
     _env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,
@@ -85,7 +85,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeDestroy<'local>(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeFeedBle<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeFeedBle<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,
@@ -104,7 +104,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeFeedBle<'local>(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeFeedCloud<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeFeedCloud<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,
@@ -123,7 +123,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeFeedCloud<'local>
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeSnapshot<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeSnapshot<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,
@@ -145,7 +145,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeSnapshot<'local>(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeSnapshotFrames<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeSnapshotFrames<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,
@@ -173,7 +173,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeSnapshotFrames<'l
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeStats<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeStats<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,
@@ -195,7 +195,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeStats<'local>(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeClear<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeClear<'local>(
     _env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,
@@ -206,7 +206,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeClear<'local>(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeResetLinks<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeResetLinks<'local>(
     _env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,
@@ -217,7 +217,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeResetLinks<'local
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeNotice<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeNotice<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,
@@ -232,7 +232,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeNotice<'local>(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeResync<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeResync<'local>(
     _env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,
@@ -249,7 +249,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeResync<'local>(
 /// Java 侧走「从别的板拷画面」的快照路径时用：那条路不经过 `resync`，
 /// 但设备紧接着会发 REQ_SYNC，不标记的话整份画布会被再推一遍。
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeMarkSynced<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeMarkSynced<'local>(
     _env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,
@@ -261,7 +261,7 @@ pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeMarkSynced<'local
 
 /// 画布上有多少条笔画（0 = 空）。用来判断这台设备的引擎是不是已经有自己的画面。
 #[no_mangle]
-pub extern "system" fn Java_com_kingver_relay_NativeCore_nativeCanvasLen<'local>(
+pub extern "system" fn Java_com_fzver_relay_NativeCore_nativeCanvasLen<'local>(
     _env: JNIEnv<'local>,
     _class: JClass<'local>,
     handle: jlong,

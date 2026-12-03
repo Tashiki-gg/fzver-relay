@@ -1,4 +1,4 @@
-//! C ABI：给固件的胶水层用（`include/kingver_core.h` 是它的声明）。
+//! C ABI：给固件的胶水层用（`include/fzver_core.h` 是它的声明）。
 //!
 //! 约定：
 //!   - 所有指针参数都做 null 检查，传错不会崩，只是返回 0；

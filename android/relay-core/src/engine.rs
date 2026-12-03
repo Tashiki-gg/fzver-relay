@@ -1,6 +1,6 @@
 //! 引擎：把两侧的字节流收进来交给共享内核，再把结果分发给 Java。
 //!
-//! 真正干活的是 `kingver_core::link::Link`（和固件编译的是同一份代码），
+//! 真正干活的是 `fzver_core::link::Link`（和固件编译的是同一份代码），
 //! 这一层只负责三件事：
 //!   - 线程安全（`Mutex<Link>`，BLE 线程和 WebSocket 线程都会进来）
 //!   - 把笔画压成 int 数组、把帧复制成 byte 数组
@@ -9,9 +9,9 @@
 use jni::errors::Result as JniResult;
 use jni::objects::{GlobalRef, JObject, JValue};
 use jni::JavaVM;
-use kingver_core::codec::{encode_into, packets_per_frame, payload_limit, PKT};
-use kingver_core::link::{Link, Side, Stats};
-use kingver_core::packet::Stroke;
+use fzver_core::codec::{encode_into, packets_per_frame, payload_limit, PKT};
+use fzver_core::link::{Link, Side, Stats};
+use fzver_core::packet::Stroke;
 use std::sync::{Arc, Mutex};
 
 /// 回调到 Java 的通知类型（与 NativeCore.NOTICE_* 对齐）
@@ -318,8 +318,8 @@ impl Engine {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kingver_core::codec::PKT;
-    use kingver_core::packet::{set_cmd, set_coord, CMD_DRAW, CMD_REQ_SYNC};
+    use fzver_core::codec::PKT;
+    use fzver_core::packet::{set_cmd, set_coord, CMD_DRAW, CMD_REQ_SYNC};
 
     #[derive(Default)]
     struct Mock {

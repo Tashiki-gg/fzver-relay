@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 浅色主题：粉白底 + 深莓色文字。Material3 的 Light 变体，状态栏也要跟着变浅。 -->
-    <style name="Theme.KingVer" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Theme.FZver" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/accent</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/accent_dim</item>

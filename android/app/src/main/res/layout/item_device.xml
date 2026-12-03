@@ -32,7 +32,7 @@
             android:textSize="13.5sp"
             android:textStyle="bold"
             android:textColor="@color/text"
-            android:text="KingVer-0000" />
+            android:text="FZver-0000" />
 
         <TextView
             android:id="@+id/sub"

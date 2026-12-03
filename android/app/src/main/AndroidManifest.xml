@@ -37,10 +37,10 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
-        android:label="KingVer 画板"
+        android:label="FZver 画板"
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
-        android:theme="@style/Theme.KingVer">
+        android:theme="@style/Theme.FZver">
 
         <activity
             android:name=".MainActivity"

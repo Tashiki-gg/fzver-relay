@@ -16,16 +16,16 @@
 | 备份 | `D:/esp32-backups/` + git tag `baseline-espnow-20261203` | 完成 |
 
 固件占用：Flash 39.9%（1.27MB / 3MB），RAM 35.9%（115KB / 320KB）。
-APK：`dist/KingVerRelay-1.0-debug.apk`，3.6MB，minSdk 26 / targetSdk 34。
+APK：`dist/FZverRelay-1.0-debug.apk`，3.6MB，minSdk 26 / targetSdk 34。
 
 ## 双板联通测试（2026-12-03，通过）
 
 拓扑：两块板各自被一个 PC 中继接管，中继都进同一房间。
 
 ```
-板A (KingVer-83F8, 用户 11)  ──BLE──  中继 DEV1 ─┐
+板A (FZver-83F8, 用户 11)  ──BLE──  中继 DEV1 ─┐
                                                   ├─ ws://127.0.0.1:8080 (room 482913) ─┐
-板B (KingVer-8954, 用户 FUUZEN) ─BLE── 中继 DEV2 ─┘                                      │
+板B (FZver-8954, 用户 FUUZEN) ─BLE── 中继 DEV2 ─┘                                      │
                         └──────────────────── 互通 ────────────────────────────────────┘
 ```
 
@@ -39,7 +39,7 @@ APK：`dist/KingVerRelay-1.0-debug.apk`，3.6MB，minSdk 26 / targetSdk 34。
 | 写失败 | 0 次 |
 
 **实测修正**：原名生成取 `ESP.getEfuseMac()` 低两字节，那是厂商 OUI（同批次全是 `20:50`），
-所有板子都叫 `KingVer-2050`，扫描时无法区分。已改为取 byte4/byte5。
+所有板子都叫 `FZver-2050`，扫描时无法区分。已改为取 byte4/byte5。
 
 ## 屏幕状态栏（2026-12-03 已加）
 
@@ -66,7 +66,7 @@ BLE 徽标（`updateBleBadge()`，`main.cpp`）：
 
 - ✅ 固件编译通过
 - ✅ 固件已烧录（COM7，`upload_speed=460800`，19.4s，Hash verified）
-- ✅ BLE 广播可见（`KingVer-2050`，MAC `20:50:0D:E9:83:FA`，RSSI -52~-62）
+- ✅ BLE 广播可见（`FZver-2050`，MAC `20:50:0D:E9:83:FA`，RSSI -52~-62）
 - ✅ **上行链路**：设备 → BLE → PC → 服务器。持续收到 `↑ HEARTBEAT`（2.5s）与 `↑ DRAW`，批量帧正常
 - ✅ **下行链路**：服务器 → PC → BLE → 设备。发 `REQ_SYNC` 后设备回传 `SYNC_CLEAR` + 274 条 `SYNC_DATA`
 - ✅ 触摸可用（实测产生了真实 `DRAW` 报文，坐标随手指移动）
@@ -76,7 +76,7 @@ BLE 徽标（`updateBleBadge()`，`main.cpp`）：
 
 ## 下一步
 
-1. 手机装 `dist/KingVerRelay-1.0-debug.apk`，填 `ws://<电脑IP>:8080`（手机和电脑同一个 Wi-Fi）
+1. 手机装 `dist/FZverRelay-1.0-debug.apk`，填 `ws://<电脑IP>:8080`（手机和电脑同一个 Wi-Fi）
 2. 房间号一致、名字不同（设备当前用户名是 `11`）
 3. 两台设备互画，观察笔迹延迟与入房时的画面同步
 4. 手机 App 里能看到 `MTU = xxx` 日志，正常应是 247
@@ -125,7 +125,7 @@ payload 是 36 字节报文的连续字节流，帧边界 ≠ 报文边界
 - `cargo test`（relay-core）2 项全过：BLE 进 → Java 回调 + 上行帧；云端进 → 下行帧
 - `python tools/test_capi.py` 18 项全过：真实 dll 的指针、容量、返回字节数、1024 字节大包、reset 语义
 - `pio run` 链接成功：Flash 39.9%（1,254,400 / 3MB），RAM 35.9%
-- 产物：`dist/KingVer-firmware-2.1-sharedcore.bin`、`dist/KingVerRelay-2.1-shared-core.apk`
+- 产物：`dist/FZver-firmware-2.1-sharedcore.bin`、`dist/FZverRelay-2.1-shared-core.apk`
 
 **未验证**：新固件未上真机（当天设备未连接）。烧录后需复测 REQ_SYNC 补数据、
 实时笔迹延迟、两块板同房间互通、MTU 协商（屏幕徽标 `BT <mtu>`）。
@@ -134,7 +134,7 @@ payload 是 36 字节报文的连续字节流，帧边界 ≠ 报文边界
 
 ## 2026-12-03 傍晚：真机烧录 + 两处只有真机才暴露的 bug
 
-两块板（KingVer-83F8 / KingVer-8954）已烧 `2.1-sharedcore`，`pio run` Flash 40.0% / RAM 35.9%。
+两块板（FZver-83F8 / FZver-8954）已烧 `2.1-sharedcore`，`pio run` Flash 40.0% / RAM 35.9%。
 
 ### 一、第一个固件上电就进复位循环
 
@@ -297,7 +297,7 @@ MTU 谈到 247 后恢复正常（一帧 6 个报文）。**MTU 23 只是降级�
 
 ### 手动连接 / 断开（APK 2.6）
 
-设备卡片里每台板一行：`● KingVer-83F8   MTU 247   [断开]`。
+设备卡片里每台板一行：`● FZver-83F8   MTU 247   [断开]`。
 
 - **断开**：`Dev.manualOff = true` 后 `ble.stop()`。`BleLink` 的 `wantConnection`
   置 false，断线回调也不会再自动重连，提示语从「正在重连…」变成「已断开」。
@@ -330,7 +330,7 @@ MTU 谈到 247 后恢复正常（一帧 6 个报文）。**MTU 23 只是降级�
 附带：顶部按钮加 `zoneLatch`，按住不放只触发一次（以前 SLP 会连着切
 30s→60s→5min→常亮）。
 
-产物：`dist/KingVer-firmware-2.4-touch-guard.bin`（COM7 / COM8 已刷）
+产物：`dist/FZver-firmware-2.4-touch-guard.bin`（COM7 / COM8 已刷）
 
 ### 画区边缘死区（固件 2.5）
 
@@ -393,7 +393,7 @@ for (int i = 0; i < historyCount; i++) sendPacket(...);   // 最多 1500 条
 改完的效果：写字时 loop 每轮都是「采样一帧 + 发一条 + 画一段」，
 队列再满也不会超过一轮的时间。
 
-产物：`dist/KingVer-firmware-2.6-nonblock-tx.bin`
+产物：`dist/FZver-firmware-2.6-nonblock-tx.bin`
 
 ### 合并间隔 32ms → 20ms + 压力观测（固件 2.7）
 
@@ -512,4 +512,4 @@ App 侧：
 但 REQ_SYNC 只在连上那几秒发，之后不会再来问，丢的这段永远补不上。
 **修**：失败重试 4 次（间隔 20ms）。重复发同一条 SYNC_DATA 无害（同坐标重画一次）。
 
-产物：`dist/KingVer-firmware-2.9-sync-fix.bin`、`dist/KingVerRelay-2.8-sync-fix.apk`
+产物：`dist/FZver-firmware-2.9-sync-fix.bin`、`dist/FZverRelay-2.8-sync-fix.apk`

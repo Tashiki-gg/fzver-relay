@@ -14,7 +14,7 @@
 // 之前两端各写一遍，MTU=23 时对"一帧能装多少"的假设不一致，
 // 连上了却同步不了。这里只保留接口，不再有第二份实现。
 // ---------------------------------------------------------------------------
-#include "kingver_core.h"
+#include "fzver_core.h"
 
 #define PKT_SIZE           KV_PKT_SIZE
 #define FRAME_HDR          3

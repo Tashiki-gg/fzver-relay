@@ -36,7 +36,7 @@
                 android:padding="7dp"
                 android:src="@drawable/logo_mark"
                 android:scaleType="fitCenter"
-                android:contentDescription="KingVer" />
+                android:contentDescription="FZver" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -48,7 +48,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="KingVer"
+                    android:text="FZver"
                     android:textSize="23sp"
                     android:textStyle="bold"
                     android:letterSpacing="-0.01"
@@ -255,7 +255,7 @@
                                 android:text="0 笔" />
                         </LinearLayout>
 
-                        <com.kingver.relay.CanvasView
+                        <com.fzver.relay.CanvasView
                             android:id="@+id/canvas"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

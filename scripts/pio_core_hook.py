@@ -14,7 +14,7 @@ Import("env")
 
 PROJ = env.subst("$PROJECT_DIR")
 CORE = os.path.join(PROJ, "core")
-LIB = os.path.join(PROJ, "lib", "kingver_core", "libkingver_core.a")
+LIB = os.path.join(PROJ, "lib", "fzver_core", "libfzver_core.a")
 SCRIPT = os.path.join(PROJ, "scripts", "build-core-esp32.ps1")
 
 
@@ -24,7 +24,7 @@ def _newest_source():
         for f in files:
             if f.endswith(".rs"):
                 newest = max(newest, os.path.getmtime(os.path.join(root, f)))
-    for extra in ("Cargo.toml", os.path.join("include", "kingver_core.h")):
+    for extra in ("Cargo.toml", os.path.join("include", "fzver_core.h")):
         p = os.path.join(CORE, extra)
         if os.path.exists(p):
             newest = max(newest, os.path.getmtime(p))

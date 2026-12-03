@@ -1,8 +1,8 @@
 {
-  "name": "kingver-relay",
+  "name": "fzver-relay",
   "version": "1.0.0",
   "private": true,
-  "description": "Project-ESPNow.KingVer 蓝牙中继服务器（房间广播）",
+  "description": "Project-ESPNow.FZver 蓝牙中继服务器（房间广播）",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

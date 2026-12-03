@@ -1,4 +1,4 @@
-# KingVer 中继（Android）
+# FZver 中继（Android）
 
 手机端中继：一边用 BLE 连设备，一边用 WebSocket 连服务器，把两端字节互相搬运。
 做成前台服务，锁屏/切后台连接不会断。

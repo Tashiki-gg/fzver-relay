@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.kingver.relay'
+    namespace 'com.fzver.relay'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.kingver.relay"
+        applicationId "com.fzver.relay"
         minSdk 26
         targetSdk 34
         versionCode 9

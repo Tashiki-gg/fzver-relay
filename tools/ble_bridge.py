@@ -4,7 +4,7 @@ PC 端 BLE 中继（模拟手机），用于不插手机就验证「设备 ↔ �
 
 用法：
     python tools/ble_bridge.py --room 482913 --name PC01 [--server ws://127.0.0.1:8080]
-    python tools/ble_bridge.py --scan           # 只扫描附近的 KingVer-XXXX
+    python tools/ble_bridge.py --scan           # 只扫描附近的 FZver-XXXX
 
 依赖：pip install bleak websockets
 """
@@ -85,7 +85,7 @@ async def do_scan():
     found = False
     for addr, (d, adv) in devs.items():
         uuids = [u.lower() for u in (adv.service_uuids or [])]
-        if SVC in uuids or (d.name or "").startswith("KingVer"):
+        if SVC in uuids or (d.name or "").startswith("FZver"):
             found = True
             print(f"  {d.name}  {addr}  RSSI={adv.rssi}")
     if not found:
@@ -94,7 +94,7 @@ async def do_scan():
 
 async def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--device", help="设备地址；不填则自动找 KingVer-*")
+    ap.add_argument("--device", help="设备地址；不填则自动找 FZver-*")
     ap.add_argument("--server", default="ws://127.0.0.1:8080")
     ap.add_argument("--room", default="482913")
     ap.add_argument("--name", default="PC01")
@@ -113,7 +113,7 @@ async def main():
         devs = await BleakScanner.discover(timeout=10.0, return_adv=True)
         for addr, (d, adv) in devs.items():
             uuids = [u.lower() for u in (adv.service_uuids or [])]
-            if SVC in uuids or (d.name or "").startswith("KingVer"):
+            if SVC in uuids or (d.name or "").startswith("FZver"):
                 target = addr
                 print(f"找到 {d.name} ({addr})")
                 break

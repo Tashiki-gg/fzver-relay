@@ -75,7 +75,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "kingver-core"
+name = "fzver-core"
 version = "0.1.0"
 
 [[package]]
@@ -113,7 +113,7 @@ name = "relay-core"
 version = "0.1.0"
 dependencies = [
  "jni",
- "kingver-core",
+ "fzver-core",
 ]
 
 [[package]]

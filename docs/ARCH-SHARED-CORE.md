@@ -18,7 +18,7 @@ core/                     Rust 协议内核（no_std + alloc，唯一实现）
 ├── src/link.rs           一条链路的完整流水线（App 用，可在宿主上测）
 ├── src/capi.rs           extern "C" 接口，给固件 C 胶水层
 ├── src/fw.rs             固件运行时：malloc 分配器 + panic/oom 出口
-└── include/kingver_core.h   C 头文件（固件 include 这个）
+└── include/fzver_core.h   C 头文件（固件 include 这个）
 
         ┌─────────────────────────────┬──────────────────────────────┐
         │ ESP32 固件                   │ Android App                  │

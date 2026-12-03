@@ -1,4 +1,4 @@
-package com.kingver.relay;
+package com.fzver.relay;
 
 /**
  * Rust 核心的 JNI 门面。

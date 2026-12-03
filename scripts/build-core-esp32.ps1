@@ -1,4 +1,4 @@
-﻿# 把 core/ 编译成 ESP32 用的静态库，产出 lib/kingver_core/libkingver_core.a
+﻿# 把 core/ 编译成 ESP32 用的静态库，产出 lib/fzver_core/libfzver_core.a
 #
 # 为什么需要单独的 xtensa 工具链：
 #   上游 rustc 的 xtensa 后端还是 tier-3 试验状态，`-Z build-std` 编到
@@ -20,7 +20,7 @@ param(
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $core = Join-Path $root "core"
-$out = Join-Path $root "lib\kingver_core"
+$out = Join-Path $root "lib\fzver_core"
 
 Write-Host "==> 编译 core/ -> $Target (toolchain: $Toolchain)"
 
@@ -43,11 +43,11 @@ finally {
     Pop-Location
 }
 
-$artifact = Join-Path $core "target\$Target\release\libkingver_core.a"
+$artifact = Join-Path $core "target\$Target\release\libfzver_core.a"
 if (-not (Test-Path $artifact)) { throw "没找到产物：$artifact" }
 
 New-Item -ItemType Directory -Force -Path $out | Out-Null
-$dest = Join-Path $out "libkingver_core.a"
+$dest = Join-Path $out "libfzver_core.a"
 Copy-Item $artifact $dest -Force
 
 # ---- 摘掉 compiler_builtins 自带的 mem* 弱符号 ----
@@ -78,5 +78,5 @@ if ($leaked) {
 }
 
 $size = (Get-Item $dest).Length
-Write-Host ("==> 完成：lib\kingver_core\libkingver_core.a  {0:N0} 字节（mem* 弱符号已隔离）" -f $size)
+Write-Host ("==> 完成：lib\fzver_core\libfzver_core.a  {0:N0} 字节（mem* 弱符号已隔离）" -f $size)
 Write-Host "    接着直接 pio run 即可，PlatformIO 会自动链接 lib/ 下的静态库"

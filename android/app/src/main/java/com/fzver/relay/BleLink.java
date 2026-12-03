@@ -1,4 +1,4 @@
-package com.kingver.relay;
+package com.fzver.relay;
 
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;

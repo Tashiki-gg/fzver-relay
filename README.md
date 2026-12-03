@@ -1,4 +1,4 @@
-# KingVer 蓝牙中继画板
+# FZver 蓝牙中继画板
 
 ESP32 + ST7789 触摸画板，通过 BLE 连接 Android 手机，再经 WebSocket 服务器与其他画板实时同步。
 两台（或多台）设备在不同房间、不同网络位置，只要进同一个"房间号"，画的内容就会同时出现在所有屏幕上。
@@ -45,10 +45,10 @@ esp32-git/
 │   ├── src/link.rs             连接状态机、REQ_SYNC 重试
 │   ├── src/capi.rs             C ABI（固件侧调用）
 │   ├── src/fw.rs               固件特性开关
-│   └── include/kingver_core.h  固件侧头文件
-├── lib/kingver_core/           预编译的 ESP32 静态库（免装 xtensa Rust 工具链也能编固件）
+│   └── include/fzver_core.h  固件侧头文件
+├── lib/fzver_core/           预编译的 ESP32 静态库（免装 xtensa Rust 工具链也能编固件）
 ├── scripts/
-│   ├── build-core-esp32.ps1    core/ → libkingver_core.a
+│   ├── build-core-esp32.ps1    core/ → libfzver_core.a
 │   └── pio_core_hook.py        pio 预构建钩子（core 改了自动重编）
 ├── android/
 │   ├── app/src/main/java/…     MainActivity / BridgeService / BleLink / CanvasView …
@@ -60,8 +60,8 @@ esp32-git/
 ├── tools/                      调试脚本（PC 中继、协议探针、压测、图标生成）
 ├── docs/                       架构、进度、计划文档
 ├── dist/                       最新固件与 APK
-│   ├── KingVer-firmware-2.9-sync-fix.bin
-│   └── KingVerRelay-3.0-pink.apk
+│   ├── FZver-firmware-2.9-sync-fix.bin
+│   └── FZverRelay-3.0-pink.apk
 └── love.png                    手绘 logo 源图（tools/make_icon.py 的输入）
 ```
 
@@ -104,7 +104,7 @@ node test_client.js      # 自测，不需要设备
 Windows 记得放行防火墙：
 
 ```powershell
-New-NetFirewallRule -DisplayName "KingVer Relay 8080" -Direction Inbound -LocalPort 8080 -Protocol TCP -Action Allow
+New-NetFirewallRule -DisplayName "FZver Relay 8080" -Direction Inbound -LocalPort 8080 -Protocol TCP -Action Allow
 ```
 
 ### 4.2 刷固件
@@ -116,7 +116,7 @@ pio device monitor -p COM7 -b 115200
 ```
 
 - `upload_speed = 460800`：921600 在这类板/线上会在 ~68% 掉线重枚举。
-- 已附带 `lib/kingver_core/libkingver_core.a`，**没装 Rust 也能直接编**。
+- 已附带 `lib/fzver_core/libfzver_core.a`，**没装 Rust 也能直接编**。
   若首次编译提示 `core 编译失败，沿用已有静态库`，说明本机没有 esp-rs 工具链，
   可以忽略——包里的 `.a` 就是当前 `core/` 编译出来的。
 - 改了 `core/` 后需要重编静态库（pio 钩子会自动调用）：
@@ -129,7 +129,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build-core-esp32.ps1
 
 ### 4.3 装 App
 
-直接安装 `dist/KingVerRelay-3.0-pink.apk`（minSdk 26 / targetSdk 34）。
+直接安装 `dist/FZverRelay-3.0-pink.apk`（minSdk 26 / targetSdk 34）。
 
 自己构建：
 
@@ -193,7 +193,7 @@ payload = N 个 36 字节报文首尾相接（N ≥ 1）
 
 ### 5.3 连接与同步
 
-1. 设备广播名 `KingVer-xxxx`（后缀取 MAC 的 byte4/byte5；早期取 low16 全是 `20:50`，同批板子无法区分）。
+1. 设备广播名 `FZver-xxxx`（后缀取 MAC 的 byte4/byte5；早期取 low16 全是 `20:50`，同批板子无法区分）。
 2. 手机连接后订阅 TX 通知，协商 MTU（实测 247）。
 3. 设备发 `REQ_SYNC`，最多重试 8 次；**收到对端任何写入就停止重试**（说明手机已经通了）。
 4. App 有画布就回 `SYNC_CLEAR` + 若干 `SYNC_DATA`；画布为空则借设备的。
@@ -236,6 +236,11 @@ payload = N 个 36 字节报文首尾相接（N ≥ 1）
 
 ## 7. 版本记录
 
+> 2026-12-03 品牌统一为 **FZver**：包名 `com.fzver.relay`、JNI 符号、Rust crate、
+> 头文件/静态库、BLE 广播前缀、产物文件名全部同步。
+> 影响：旧版 App 的包名不同，**不会覆盖安装**，需先卸载旧包；固件必须重刷，
+> 否则广播的仍是旧名字（扫描仍能看到，但已经不属于本版本）。
+
 ### 固件
 
 | 版本 | 产物 | 主要内容 |
@@ -248,7 +253,7 @@ payload = N 个 36 字节报文首尾相接（N ≥ 1）
 | 2.6 | `2.6-nonblock-tx` | 发送不阻塞主循环；队列满丢旧帧；收包限量 |
 | 2.7 | `2.7-merge20` | 笔画合并 20ms，队列压力实测 q=0 / drop=0 |
 | 2.8 | `2.8-settings` | 状态收进设置页、加灯开关、修底部文字错位 |
-| 2.9 | `2.9-sync-fix` | 同步失败四修（REQ_SYNC 风暴、整份重推、后连板覆盖、写失败丢帧） |
+| 2.9 | `2.9-sync-fix` | 同步失败四修（REQ_SYNC 风暴、整份重推、后连板覆盖、写失败丢帧）；品牌更名后重编，逻辑未变 |
 
 ### App
 
@@ -264,7 +269,7 @@ payload = N 个 36 字节报文首尾相接（N ≥ 1）
 | 2.6 | `2.6-device-control` | 设备列表连接/断开 |
 | 2.7 | `2.7-background` | 前台服务、电池白名单、通知 |
 | 2.8 | `2.8-sync-fix` | 配合固件 2.9 修同步 |
-| 3.0 | `3.0-pink` | 布局重排、粉白主题、手绘 logo 图标 |
+| 3.0 | `3.0-pink` | 布局重排、粉白主题、手绘 logo 图标；包名 `com.fzver.relay` |
 
 > `dist/` 只放最新一对（固件 2.9 + APK 3.0）。旧版本仍在开发机的 `D:\esp32\dist\` 里。
 
@@ -321,5 +326,5 @@ payload = N 个 36 字节报文首尾相接（N ≥ 1）
 ## 11. 来源与致谢
 
 本项目改造自 [Kur1oR3iko/Project-ESPNow](https://github.com/Kur1oR3iko/Project-ESPNow) 的
-KingVer 无线小纸条（ESP-NOW 方案），现已移除 ESP-NOW，改为 BLE + WebSocket 中继。
+FZver 无线小纸条（ESP-NOW 方案），现已移除 ESP-NOW，改为 BLE + WebSocket 中继。
 原始说明保留在 `docs/UPSTREAM-readme.md`。

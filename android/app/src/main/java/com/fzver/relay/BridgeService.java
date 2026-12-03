@@ -1,4 +1,4 @@
-package com.kingver.relay;
+package com.fzver.relay;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -51,8 +51,8 @@ import java.util.concurrent.TimeUnit;
  */
 public class BridgeService extends Service implements RelayClient.Listener {
 
-    public static final String ACTION_START = "com.kingver.relay.START";
-    public static final String ACTION_STOP = "com.kingver.relay.STOP";
+    public static final String ACTION_START = "com.fzver.relay.START";
+    public static final String ACTION_STOP = "com.fzver.relay.STOP";
     public static final String EXTRA_URL = "url";
     public static final String EXTRA_ROOM = "room";
     public static final String EXTRA_NAME = "name";
@@ -701,7 +701,7 @@ public class BridgeService extends Service implements RelayClient.Listener {
         if (wakeLock != null) return;
         PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
         if (pm == null) return;
-        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "KingVer:relay");
+        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "FZver:relay");
         wakeLock.setReferenceCounted(false);
         try { wakeLock.acquire(); } catch (Exception ignored) {}
     }
@@ -756,7 +756,7 @@ public class BridgeService extends Service implements RelayClient.Listener {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         return new NotificationCompat.Builder(this, CH_ALERT)
-                .setContentTitle("KingVer 画板")
+                .setContentTitle("FZver 画板")
                 .setContentText(text)
                 .setSmallIcon(R.drawable.ic_stat_relay)
                 .setAutoCancel(true)

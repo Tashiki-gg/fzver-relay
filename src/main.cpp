@@ -30,7 +30,7 @@ const int PIN_BLUE = 16;
 #define LED_OFF HIGH
 
 // --- 通信指令集 ---
-// 定义在 core/include/kingver_core.h（和 Android App 编译的是同一份代码），
+// 定义在 core/include/fzver_core.h（和 Android App 编译的是同一份代码），
 // 这里只留短名字，省得全文改成 KV_ 前缀。
 #define CMD_DRAW        KV_CMD_DRAW
 #define CMD_CLEAR       KV_CMD_CLEAR
@@ -522,10 +522,10 @@ void setup() {
     transport.setPacketHandler(OnPacket);
     // ESP.getEfuseMac() 是小端：byte0 是 MAC 第一字节。
     // 原实现取 byte0/byte1，那是 Espressif 的 OUI 段（同批次板子全是 20:50），
-    // 导致所有板子都叫 KingVer-2050、互相分不清。改取 byte4/byte5（芯片唯一段）。
+    // 导致所有板子都叫 FZver-2050、互相分不清。改取 byte4/byte5（芯片唯一段）。
     uint64_t chipMac = ESP.getEfuseMac();
     char devName[24];
-    snprintf(devName, sizeof(devName), "KingVer-%02X%02X",
+    snprintf(devName, sizeof(devName), "FZver-%02X%02X",
              (uint8_t)((chipMac >> 32) & 0xFF), (uint8_t)((chipMac >> 40) & 0xFF));
     transport.begin(devName);
     Serial.printf("[BLE] advertising as %s\n", devName);

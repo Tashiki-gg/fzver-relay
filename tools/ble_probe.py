@@ -14,8 +14,8 @@
 探针会明确提示这一点而不是误报失败。
 
 用法：
-    python tools/ble_probe.py                 # 自动找 KingVer-*
-    python tools/ble_probe.py --name KingVer-83F8
+    python tools/ble_probe.py                 # 自动找 FZver-*
+    python tools/ble_probe.py --name FZver-83F8
     python tools/ble_probe.py --garbage       # 额外测垃圾字节自愈
 """
 import argparse
@@ -147,7 +147,7 @@ async def find(name):
     for addr, (d, adv) in devs.items():
         n = d.name or ""
         uuids = [u.lower() for u in (adv.service_uuids or [])]
-        if (name and n == name) or (not name and (n.startswith("KingVer") or SVC in uuids)):
+        if (name and n == name) or (not name and (n.startswith("FZver") or SVC in uuids)):
             print(f"  找到 {n} ({addr})")
             return addr, n
     return None, None
@@ -155,7 +155,7 @@ async def find(name):
 
 async def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", help="设备名，如 KingVer-83F8；不填取第一个 KingVer-*")
+    ap.add_argument("--name", help="设备名，如 FZver-83F8；不填取第一个 FZver-*")
     ap.add_argument("--garbage", action="store_true", help="额外验证垃圾字节自愈")
     args = ap.parse_args()
 

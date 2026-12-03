@@ -33,7 +33,7 @@ node test_client.js
 2. 地址写的是**电脑的局域网 IP**，不是 `localhost`
 3. Windows 防火墙放行 8080 入站：
    ```powershell
-   New-NetFirewallRule -DisplayName "KingVer Relay 8080" -Direction Inbound -LocalPort 8080 -Protocol TCP -Action Allow
+   New-NetFirewallRule -DisplayName "FZver Relay 8080" -Direction Inbound -LocalPort 8080 -Protocol TCP -Action Allow
    ```
 4. `netstat -ano | findstr :8080` 确认在监听
 

@@ -1,4 +1,4 @@
-# Project-ESPNow.KingVer
+# Project-ESPNow.FZver
 无线小纸条现以全新形态出击！这一次是为7789屏幕写的，所以如果你手持9341的屏幕，是 不 可 以 直接烧录的，这一点请注意
 
 效果请见视频：https://www.bilibili.com/video/BV1ecQPBfEti/?vd_source=7cd787a16f1c8e304da1068dcebe2fdf
@@ -26,7 +26,7 @@ https://github.com/Kur1oR3iko/Project-ESPNow/tree/main
 原 ESP-NOW 方案已彻底移除，改为：设备 —BLE— 手机 —WebSocket— 服务器 —另一台手机— 设备。
 
 协议实现放在 `core/`（Rust），固件与 Android App 编译的是同一份代码，
-用 C 头文件 `core/include/kingver_core.h` 对接。设计与构建方法见
+用 C 头文件 `core/include/fzver_core.h` 对接。设计与构建方法见
 [docs/ARCH-SHARED-CORE.md](docs/ARCH-SHARED-CORE.md)，进度见
 [docs/BLE-RELAY-STATUS.md](docs/BLE-RELAY-STATUS.md)。
 

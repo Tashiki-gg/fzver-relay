@@ -50,7 +50,7 @@ async def find_devices():
     found = {}
     for addr, (d, adv) in devs.items():
         n = d.name or ""
-        if n.startswith("KingVer"):
+        if n.startswith("FZver"):
             found[n] = addr
     return found
 

@@ -1,5 +1,5 @@
 [package]
-name = "kingver-core"
+name = "fzver-core"
 version = "0.1.0"
 edition = "2021"
 publish = false
@@ -9,7 +9,7 @@ publish = false
 # `cargo rustc --crate-type staticlib` 单独产出——如果这里直接写死 staticlib，
 # 每次宿主 build 都会因为 no_std 缺分配器而失败，很烦。
 [lib]
-name = "kingver_core"
+name = "fzver_core"
 crate-type = ["rlib"]
 
 [features]
