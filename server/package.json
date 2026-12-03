@@ -1,0 +1,14 @@
+{
+  "name": "kingver-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Project-ESPNow.KingVer 蓝牙中继服务器（房间广播）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_client.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

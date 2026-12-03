@@ -1,0 +1,33 @@
+# ---- PlatformIO ----
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/
+
+# ---- Android / Gradle ----
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+android/.idea/
+android/captures/
+*.iml
+*.hprof
+
+# ---- Rust ----
+target/
+core/target/
+android/relay-core/target/
+
+# ---- Node ----
+server/node_modules/
+npm-debug.log*
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini

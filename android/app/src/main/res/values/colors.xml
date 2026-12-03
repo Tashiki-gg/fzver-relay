@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 粉白少女风：底色是牛奶粉，卡片纯白，点缀用玫粉和藕荷紫 -->
+    <color name="bg">#FFF6F9</color>
+    <color name="bg_top">#FFE7F0</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface2">#FFEDF3</color>
+    <color name="surface3">#FFE2EC</color>
+    <color name="line">#FFD8E5</color>
+
+    <color name="text">#4A2E3A</color>
+    <color name="text_dim">#A8858F</color>
+    <color name="text_faint">#C9AEB7</color>
+
+    <color name="accent">#FF7FA8</color>
+    <color name="accent_deep">#E85C8A</color>
+    <color name="accent_dim">#FFE4EE</color>
+    <color name="cyan">#B48CE8</color>
+    <color name="cyan_dim">#F1E8FB</color>
+    <color name="warn">#FF9F6B</color>
+    <color name="warn_dim">#FFEDE0</color>
+    <color name="danger">#FF6B7A</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- 画布：设备的屏幕是深色，保留深底但调成暖莓色，和粉色界面更协调 -->
+    <color name="canvas_bg">#221419</color>
+    <color name="canvas_grid">#3A2731</color>
+    <color name="canvas_hint">#C6A2AF</color>
+</resources>

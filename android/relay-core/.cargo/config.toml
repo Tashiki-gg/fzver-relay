@@ -1,0 +1,15 @@
+# Android 交叉编译配置
+#
+# Windows 版 NDK 的 aarch64-linux-android26-clang 是个 .cmd 批处理，
+# rustc 用 CreateProcess 直接调不起来（只能由 cmd.exe 解释），所以这里指向真正的
+# clang.exe，再用 link-arg 把 --target 传进去，clang 自己会找到 NDK 的 sysroot。
+#
+# api 26 与 app 的 minSdk 对齐，别写 21：低版本缺 liblog 里的部分符号。
+
+[target.aarch64-linux-android]
+linker = "D:/android-build/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe"
+rustflags = ["-C", "link-arg=--target=aarch64-linux-android26"]
+
+[target.x86_64-linux-android]
+linker = "D:/android-build/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe"
+rustflags = ["-C", "link-arg=--target=x86_64-linux-android26"]

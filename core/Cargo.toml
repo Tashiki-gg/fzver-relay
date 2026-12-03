@@ -1,0 +1,28 @@
+[package]
+name = "kingver-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# 默认只出 rlib：App 侧 relay-core（JNI 层）依赖它，宿主上也能直接 cargo test。
+# 固件要的 staticlib 由 scripts/build-core-esp32.ps1 里的
+# `cargo rustc --crate-type staticlib` 单独产出——如果这里直接写死 staticlib，
+# 每次宿主 build 都会因为 no_std 缺分配器而失败，很烦。
+[lib]
+name = "kingver_core"
+crate-type = ["rlib"]
+
+[features]
+default = []
+# 导出 extern "C" 接口，给固件的 C 胶水层用
+capi = []
+# 宿主上编 cdylib（给 tools/test_capi.py 用 ctypes 验 ABI）
+std = []
+# 固件侧：全局分配器 + panic handler（只有 no_std 目标才需要）
+fw = ["capi"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
