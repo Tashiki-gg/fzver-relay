@@ -13,7 +13,28 @@ npm start          # 默认 8080
 自测（不需要设备）：
 
 ```bash
-node test_client.js
+node test_client.js                          # 默认连 ws://127.0.0.1:8080
+node test_client.js ws://1.2.3.4:8080        # 也可以测远端
+```
+
+## 健康检查
+
+除 WebSocket 外，同一个端口还提供 HTTP 探活，给 systemd / 云监控 / 负载均衡用：
+
+```bash
+curl http://127.0.0.1:8080/healthz
+# {"ok":true,"uptime":123,"rooms":2,"peers":4}
+```
+
+`rooms` 是当前房间数，`peers` 是在线连接数。
+
+## 部署到公网服务器
+
+阿里云 ECS 的一键安装脚本在 `deploy/install.sh`，完整步骤见
+[docs/DEPLOY-ALIYUN.md](../docs/DEPLOY-ALIYUN.md)。
+
+```bash
+sudo bash deploy/install.sh        # 装 Node、注册 systemd、放行防火墙
 ```
 
 ## 控制帧

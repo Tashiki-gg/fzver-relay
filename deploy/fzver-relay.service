@@ -1,0 +1,24 @@
+[Unit]
+Description=FZver BLE Relay Server
+Documentation=https://github.com/Tashiki-gg/fzver-relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fzver
+Group=fzver
+WorkingDirectory=/opt/fzver-relay
+Environment=NODE_ENV=production
+Environment=PORT=__PORT__
+ExecStart=/usr/bin/env node /opt/fzver-relay/server.js
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

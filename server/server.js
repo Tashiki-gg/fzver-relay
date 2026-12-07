@@ -15,10 +15,12 @@
  */
 
 const { WebSocketServer } = require('ws');
+const http = require('http');
 
 const PORT = Number(process.env.PORT || 8080);
 const MAX_ROOM_PEERS = 8;
 const PING_INTERVAL = 30000;
+const START_AT = Date.now();
 
 /** roomId -> Map<ws, {name, joinedAt}> */
 const rooms = new Map();
@@ -52,9 +54,29 @@ function leave(ws) {
   st.room = null;
 }
 
-const wss = new WebSocketServer({ port: PORT });
+// HTTP 只用来做健康检查：systemd / 阿里云监控 / 负载均衡探活都看这个。
+const httpServer = http.createServer((req, res) => {
+  if (req.method === 'GET' && (req.url === '/healthz' || req.url === '/')) {
+    let peers = 0;
+    for (const m of rooms.values()) peers += m.size;
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({
+      ok: true,
+      uptime: Math.floor((Date.now() - START_AT) / 1000),
+      rooms: rooms.size,
+      peers,
+    }));
+    return;
+  }
+  res.writeHead(404).end('not found');
+});
 
-wss.on('listening', () => log(`中继服务器已启动 ws://0.0.0.0:${PORT}`));
+const wss = new WebSocketServer({ server: httpServer });
+
+httpServer.listen(PORT, () => {
+  log(`中继服务器已启动 ws://0.0.0.0:${PORT}`);
+  log(`健康检查 http://0.0.0.0:${PORT}/healthz`);
+});
 
 wss.on('connection', (ws, req) => {
   ws._kv = { room: null, name: null };
@@ -129,7 +151,21 @@ const timer = setInterval(() => {
 }, PING_INTERVAL);
 wss.on('close', () => clearInterval(timer));
 
-process.on('SIGINT', () => {
-  log('收到 SIGINT，关闭中...');
-  wss.close(() => process.exit(0));
-});
+// systemd 停止服务发的是 SIGTERM，两个信号都要接住，别让连接被硬切。
+let closing = false;
+function shutdown(sig) {
+  if (closing) return;
+  closing = true;
+  log(`收到 ${sig}，关闭中...`);
+  clearInterval(timer);
+  for (const ws of wss.clients) {
+    try { ws.close(1001, 'server shutdown'); } catch { /* 已经断了 */ }
+  }
+  wss.close();
+  httpServer.close(() => process.exit(0));
+  // 有连接卡住时别无限等
+  setTimeout(() => process.exit(0), 3000).unref();
+}
+
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));

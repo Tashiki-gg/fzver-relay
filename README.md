@@ -56,9 +56,10 @@ esp32-git/
 │   ├── app/src/main/jniLibs/   预编译 librelay_core.so（arm64-v8a / x86_64）
 │   ├── relay-core/             JNI 包装（Rust cdylib，链接 core/）
 │   └── gradle/                 版本配置（本项目用本机 Gradle 8.11.1 构建）
-├── server/                     本地中继服务器（Node.js + ws）
+├── server/                     中继服务器（Node.js + ws）
+├── deploy/                     上线脚本：systemd、nginx、阿里云一键安装
 ├── tools/                      调试脚本（PC 中继、协议探针、压测、图标生成）
-├── docs/                       架构、进度、计划文档
+├── docs/                       架构、进度、部署文档
 ├── dist/                       最新固件与 APK
 │   ├── FZver-firmware-2.9-sync-fix.bin
 │   └── FZverRelay-3.0-pink.apk
@@ -105,6 +106,17 @@ Windows 记得放行防火墙：
 
 ```powershell
 New-NetFirewallRule -DisplayName "FZver Relay 8080" -Direction Inbound -LocalPort 8080 -Protocol TCP -Action Allow
+```
+
+公网部署（阿里云 ECS）：把 `server/` 与 `deploy/` 传上去，执行 `sudo bash deploy/install.sh`，
+再在控制台安全组放行 8080。脚本会装 Node、注册 systemd、开防火墙并做健康检查。
+完整步骤与 wss/备案说明见 [docs/DEPLOY-ALIYUN.md](docs/DEPLOY-ALIYUN.md)。
+
+服务同时提供 HTTP 探活，便于云监控：
+
+```bash
+curl http://<公网IP>:8080/healthz
+# {"ok":true,"uptime":42,"rooms":1,"peers":2}
 ```
 
 ### 4.2 刷固件
@@ -319,6 +331,7 @@ payload = N 个 36 字节报文首尾相接（N ≥ 1）
 | `docs/ARCH-SHARED-CORE.md` | 共享内核架构、C ABI、双端构建 |
 | `docs/BLE-RELAY-STATUS.md` | 各阶段实现状态与实测数据 |
 | `docs/PLAN-BLE-RELAY.md` | 最初的中继改造方案 |
+| `docs/DEPLOY-ALIYUN.md` | 阿里云 ECS 部署、安全组、wss 与备案 |
 | `server/README.md` | 服务器接口与排障 |
 
 ---
